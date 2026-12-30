@@ -1,25 +1,37 @@
 # MAFIA ZONE
 
-**MAFIA ZONE** is an Android Mafia game project being migrated to Unity and C#.
+**Mafia Zone (مافیا زون)** is an Android-first social deduction game being developed with Unity 6 and C#.
 
-## Main client
-- Engine: Unity 6
+## Unity client
+- Unity Editor: **6000.0.87f1** (see `ProjectSettings/ProjectVersion.txt`)
 - Language: C#
-- Target platform: Android
-- Game presentation: 2D gameplay with 2.5D visual depth, lighting and materials
+- First target: Android
+- Game rooms: 2D layout with cinematic 2.5D depth, lighting and materials
+- Menus: layered 2.5D interface
+- Planned room capacity: up to 20 players
 
-## Repository components
-- `Assets/MAFIA_ZONE/` — Unity client scripts and scenes
-- `Packages/` and `ProjectSettings/` — Unity project configuration
-- `admin/` — existing web administration panel (retained for compatibility review)
-- `cloudflare/` — existing Worker backend
-- Firebase rules and configuration references
+## Canonical Unity project location
+The Unity project is at the **repository root**. The root contains `Assets/`, `Packages/` and `ProjectSettings/`. Open the repository root in Unity Hub.
 
-## Migration status
-The legacy Kotlin/Jetpack Compose application source and Gradle Android build definitions have been removed from the main branch. The Flutter/Dart room screen was removed in the previous step. A Unity starter structure is now present.
+The `UnityProject/` directory is an incomplete duplicate skeleton; it is not the build target. The Android GitHub Actions workflow is configured to build the repository root.
 
-This repository is **not yet a complete or playable Unity game**. Open it with Unity Hub, allow Unity to initialize the project, create and validate the scenes documented in `Assets/MAFIA_ZONE/Scenes/README.md`, and configure Android Build Profiles before producing an APK.
+## Main folders
+- `Assets/MAFIA_ZONE/Scripts/` — C# client foundation
+- `Assets/MAFIA_ZONE/Art/AppIcon/` — app icon source
+- `Assets/MAFIA_ZONE/Scenes/` — scene setup notes; scene assets still need to be created and validated
+- `Packages/` — Unity package manifest
+- `ProjectSettings/` — Unity Editor version and project settings
+- `Docs/` — architecture, setup checklist and implementation roadmap
+- `admin/`, `cloudflare/` — retained legacy admin/backend material, pending separate compatibility and security review
 
-Existing backend and admin files are intentionally retained until their compatibility and security are reviewed. The old native Android APK workflow has been removed because it did not build a Unity application.
+## Current status
+The repository contains an initial Unity/C# foundation, navigation and UI scripts, a room seat-layout component, profile data contracts, and Android icon/validation editor scripts. It is **not yet a complete or playable game**. Scenes, prefabs, full UI wiring, authenticated backend services, authoritative multiplayer rules, voice integration and device testing remain to be implemented.
 
-A pre-migration backup is available in the Git branch `backup/before-unity-kotlin-removal`.
+## First-time computer setup
+Follow [the Unity setup checklist](Docs/COMPUTER_SETUP_CHECKLIST.md), then use [the implementation roadmap](Docs/IMPLEMENTATION_ROADMAP.md). Install the exact Editor version above and Android Build Support with SDK/NDK and OpenJDK modules.
+
+## Android build workflow
+The workflow at `.github/workflows/build-unity-android.yml` is manually triggered and builds the Unity project from the repository root. A valid Unity license secret named `UNITY_LICENSE` is required. A successful build is not guaranteed until the project has been opened, compiled and its Android settings validated in Unity.
+
+## Backup
+The pre-migration source is preserved in branch `backup/before-unity-kotlin-removal`.
