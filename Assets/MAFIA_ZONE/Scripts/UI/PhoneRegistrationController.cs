@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
 using MafiaZone.Services;
+using MafiaZone.Core;
 
 namespace MafiaZone.UI
 {
@@ -94,9 +95,14 @@ namespace MafiaZone.UI
                 profile =>
                 {
                     SetBusy(false);
-                    SetStatus("شماره تأیید شد.");
-                    // Profile persistence and next-screen navigation are handled by the
-                    // authenticated application flow after a real provider returns a profile.
+                    if (profile == null)
+                    {
+                        SetStatus("ورود انجام شد، اما اطلاعات پروفایل دریافت نشد.");
+                        return;
+                    }
+                    AppRuntimeState.SetProfile(profile);
+                    AppRuntimeState.SaveCurrentProfile();
+                    SetStatus("شماره تأیید شد و پروفایل ذخیره شد.");
                 },
                 error =>
                 {
