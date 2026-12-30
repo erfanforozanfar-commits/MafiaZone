@@ -8,7 +8,7 @@ namespace MafiaZone.Services
     /// </summary>
     public abstract class PhoneAuthenticationProvider : MonoBehaviour, IPhoneAuthenticationService
     {
-        public abstract void SendVerificationCode(string phoneNumber, System.Action onCodeSent, System.Action<string> onError);
+        public abstract void SendVerificationCode(string phoneNumber, System.Action<string> onCodeSent, System.Action<string> onError);
         public abstract void VerifyCode(string verificationId, string smsCode, System.Action<Core.PlayerProfileData> onSuccess, System.Action<string> onError);
     }
 }
