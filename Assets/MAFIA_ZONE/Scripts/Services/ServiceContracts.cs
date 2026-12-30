@@ -17,7 +17,7 @@ namespace MafiaZone.Services
     /// </summary>
     public interface IPhoneAuthenticationService
     {
-        void SendVerificationCode(string phoneNumber, Action onCodeSent, Action<string> onError);
+        void SendVerificationCode(string phoneNumber, Action<string> onCodeSent, Action<string> onError);
         void VerifyCode(string verificationId, string smsCode, Action<PlayerProfileData> onSuccess, Action<string> onError);
     }
 
