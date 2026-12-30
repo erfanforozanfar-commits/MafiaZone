@@ -50,16 +50,15 @@ namespace MafiaZone.UI
 
             var menu = CreatePanel("Navigation", canvasObject.transform, new Color(0.07f, 0.065f, 0.075f));
             menu.anchorMin = new Vector2(0.07f, 0.055f);
-            menu.anchorMax = new Vector2(0.93f, 0.205f);
+            menu.anchorMax = new Vector2(0.93f, 0.235f);
             menu.offsetMin = menu.offsetMax = Vector2.zero;
 
-            var layout = menu.gameObject.AddComponent<VerticalLayoutGroup>();
+            var layout = menu.gameObject.AddComponent<GridLayoutGroup>();
             layout.padding = new RectOffset(18, 18, 18, 18);
-            layout.spacing = 12;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = true;
-            layout.childForceExpandHeight = true;
+            layout.spacing = new Vector2(12, 12);
+            layout.cellSize = new Vector2(280, 82);
+            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            layout.constraintCount = 3;
 
             AddButton(menu.transform, "خانه", AppSection.Home);
             AddButton(menu.transform, "اتاق‌های بازی", AppSection.GameRooms);
