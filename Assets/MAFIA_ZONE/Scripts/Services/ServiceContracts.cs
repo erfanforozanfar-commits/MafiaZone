@@ -11,6 +11,16 @@ namespace MafiaZone.Services
         void SignOut(Action onComplete);
     }
 
+    /// <summary>
+    /// Phone sign-in contract. A provider must use Firebase Phone Auth or another
+    /// trusted SMS identity service; never generate or validate OTP codes locally.
+    /// </summary>
+    public interface IPhoneAuthenticationService
+    {
+        void SendVerificationCode(string phoneNumber, Action onCodeSent, Action<string> onError);
+        void VerifyCode(string verificationId, string smsCode, Action<PlayerProfileData> onSuccess, Action<string> onError);
+    }
+
     public interface IRoomService
     {
         void GetRooms(Action<IReadOnlyList<RoomSummary>> onSuccess, Action<string> onError);
