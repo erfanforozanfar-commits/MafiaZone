@@ -54,9 +54,9 @@ namespace MafiaZone.UI
 
             SetBusy(true);
             authenticationProvider.SendVerificationCode(phone,
-                () =>
+                id =>
                 {
-                    verificationId = phone;
+                    verificationId = id;
                     if (codeSection != null) codeSection.SetActive(true);
                     SetBusy(false);
                     SetStatus("درخواست ارسال کد ثبت شد. پیامک را بررسی کنید.");
