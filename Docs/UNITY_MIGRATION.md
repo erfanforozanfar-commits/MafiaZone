@@ -1,20 +1,26 @@
 # MAFIA ZONE — Unity Migration
 
 ## Target
-- Engine: Unity 6 (6000.0.23f1 baseline)
+- Engine: Unity 6, Editor version **6000.0.87f1** (source of truth: `ProjectSettings/ProjectVersion.txt`)
 - Language: C#
-- Platform: Android
-- Visual direction: 2D gameplay with 2.5D backgrounds, lighting, shadows and materials.
+- First platform: Android
+- Visual direction: 2D gameplay with cinematic 2.5D backgrounds, lighting, shadows and materials.
+
+## Canonical project root
+The Unity project is the repository root because `Assets/`, `Packages/` and `ProjectSettings/` are present there. The `UnityProject/` folder is an incomplete duplicate skeleton and must not be used as the build path.
 
 ## Migration status
-- Legacy Kotlin/Jetpack Compose source files and Gradle Android build definitions removed from `main`.
-- Flutter/Dart room screen removed in the previous migration step.
-- Unity project skeleton added under `Assets/`, `Packages/` and `ProjectSettings/`.
-- Existing web admin panel and Cloudflare/Firebase service files are retained for separate compatibility review.
-- Existing Android image resources are retained as reference assets until reviewed and imported into Unity where appropriate.
+- Legacy Kotlin/Jetpack Compose source and native Android Gradle build definitions were removed from the main branch.
+- Flutter/Dart room screen was removed in the earlier migration.
+- Unity C# starter scripts and editor validation utilities are present under `Assets/`.
+- Existing web admin and Cloudflare/Firebase files are retained for separate compatibility and security review.
+- Existing app imagery is retained as reference material until reviewed and imported into Unity where appropriate.
 
-## Important
-This is a starter Unity project structure, not a finished playable game. Open the repository folder in Unity Hub, let Unity generate its local project files, create the scenes listed in `Assets/MAFIA_ZONE/Scenes/README.md`, then configure Android Build Profiles. The old Gradle APK workflow was removed because it built the native Kotlin app, not a Unity export.
+## Not yet complete
+This is a starter Unity foundation, not a finished playable game. The Editor must open and compile the project; scenes, prefabs and UI references must be created and validated; Android Player Settings must be configured; and an APK must be tested on a device. Online multiplayer, authentication, server-authoritative game rules, voice, moderation and payment systems are not production-ready.
 
-## Backups
-The pre-migration source is preserved in Git branch `backup/before-unity-kotlin-removal`.
+## Build
+The GitHub Actions workflow uses the repository root as `projectPath` and Unity version `6000.0.87f1`. It requires a valid `UNITY_LICENSE` Actions secret. The workflow must be run and its logs reviewed before claiming a successful build.
+
+## Backup
+The pre-migration source is preserved in branch `backup/before-unity-kotlin-removal`.
