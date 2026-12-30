@@ -8,7 +8,7 @@ namespace MafiaZone.EditorTools
 {
     public static class MafiaZoneAndroidIconSetup
     {
-        private const string IconPath = "Assets/MAFIA_ZONE/Art/AppIcon/MafiaZoneIcon.jpg";
+        private const string IconPath = "Assets/MAFIA_ZONE/Art/AppIcon/MafiaZoneIcon.png";
 
         [MenuItem("MAFIA ZONE/Apply Android App Icon")]
         public static void ApplyAndroidAppIcon()
@@ -19,6 +19,8 @@ namespace MafiaZone.EditorTools
                 Debug.LogError("MAFIA ZONE icon was not found at: " + IconPath);
                 return;
             }
+
+            PlayerSettings.productName = "Mafia Zone";
 
             var target = NamedBuildTarget.Android;
 
@@ -39,7 +41,7 @@ namespace MafiaZone.EditorTools
             ApplyPlatformIconKind(target, AndroidPlatformIconKind.Round, icon);
 
             AssetDatabase.SaveAssets();
-            Debug.Log("MAFIA ZONE Android app icon assigned. Review Android Player Settings before building.");
+            Debug.Log("Mafia Zone app name and Android icon assigned. Review Android Player Settings before building.");
         }
 
         private static void ApplyPlatformIconKind(
