@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(width: 8),
             _RoundAction(icon: Icons.card_giftcard, onTap: () => _notice(context)),
             const Spacer(),
-            Column(
+            const Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: const [
                 Text('MAFIA ZONE', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
@@ -206,7 +206,7 @@ class _FeatureTile extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: prominent ? MafiaZoneTheme.red.withValues(alpha: .75) : const Color(0xFF383033)),
-            gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [const Color(0xFF252020), MafiaZoneTheme.surface]),
+            gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFF252020), MafiaZoneTheme.surface]),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
