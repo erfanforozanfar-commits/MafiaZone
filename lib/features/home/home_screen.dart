@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
             const Spacer(),
             const Column(
               crossAxisAlignment: CrossAxisAlignment.end,
-              children: const [
+              children: [
                 Text('MAFIA ZONE', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
                 Text('دنیای بازی مافیا', style: TextStyle(color: MafiaZoneTheme.muted, fontSize: 11)),
               ],
