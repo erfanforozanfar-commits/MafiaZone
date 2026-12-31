@@ -3,6 +3,8 @@ import '../home/home_screen.dart';
 import '../rooms/rooms_screen.dart';
 import '../messages/messages_screen.dart';
 import '../profile/profile_screen.dart';
+import '../store/store_screen.dart';
+import '../ranking/ranking_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -12,39 +14,43 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
-  int _index = 0;
+  int _index = 2;
 
-  static const _screens = <Widget>[
-    HomeScreen(),
-    RoomsScreen(),
-    MessagesScreen(),
-    ProfileScreen(),
-  ];
+  void _open(int index) => setState(() => _index = index);
 
   @override
   Widget build(BuildContext context) {
-    const labels = ['خانه', 'اتاق‌ها', 'پیام‌ها', 'پروفایل'];
+    final screens = <Widget>[
+      const StoreScreen(),
+      const MessagesScreen(),
+      HomeScreen(
+        onOpenRooms: () => _open(5),
+        onOpenStore: () => _open(0),
+        onOpenRanking: () => _open(3),
+        onOpenProfile: () => _open(4),
+      ),
+      const RankingScreen(),
+      const ProfileScreen(),
+      const RoomsScreen(),
+    ];
+    const labels = ['فروشگاه', 'پیام‌ها', 'خانه', 'رتبه‌بندی', 'پروفایل'];
     const icons = [
-      Icons.home_outlined,
-      Icons.meeting_room_outlined,
+      Icons.storefront_outlined,
       Icons.chat_bubble_outline,
+      Icons.home_outlined,
+      Icons.emoji_events_outlined,
       Icons.person_outline,
     ];
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        body: SafeArea(
-          child: IndexedStack(index: _index, children: _screens),
-        ),
+        body: SafeArea(child: IndexedStack(index: _index, children: screens)),
         bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: (value) => setState(() => _index = value),
+          selectedIndex: _index == 5 ? 2 : _index,
+          onDestinationSelected: _open,
           destinations: List.generate(
             labels.length,
-            (i) => NavigationDestination(
-              icon: Icon(icons[i]),
-              label: labels[i],
-            ),
+            (i) => NavigationDestination(icon: Icon(icons[i]), label: labels[i]),
           ),
         ),
       ),
