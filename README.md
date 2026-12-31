@@ -1,25 +1,48 @@
-# MAFIA ZONE
+# Mafia Zone
 
-**MAFIA ZONE** is an Android Mafia game project being migrated to Unity and C#.
+Mafia Zone is an Android-first online Mafia game application. The active migration direction is **Flutter + Dart**.
 
-## Main client
-- Engine: Unity 6
-- Language: C#
-- Target platform: Android
-- Game presentation: 2D gameplay with 2.5D visual depth, lighting and materials
+## Flutter client foundation
 
-## Repository components
-- `Assets/MAFIA_ZONE/` — Unity client scripts and scenes
-- `Packages/` and `ProjectSettings/` — Unity project configuration
-- `admin/` — existing web administration panel (retained for compatibility review)
-- `cloudflare/` — existing Worker backend
-- Firebase rules and configuration references
+- Framework: Flutter
+- Language: Dart
+- Target: Android first
+- UI direction: Persian RTL, dark surfaces, red accents
+- Initial areas: Home, Rooms, Messages, Profile
+
+## Getting started
+
+Install the Flutter SDK and Android toolchain, then run:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+If Android platform files are not present in the checkout, generate them from the repository root with:
+
+```bash
+flutter create --platforms=android .
+```
 
 ## Migration status
-The legacy Kotlin/Jetpack Compose application source and Gradle Android build definitions have been removed from the main branch. The Flutter/Dart room screen was removed in the previous step. A Unity starter structure is now present.
 
-This repository is **not yet a complete or playable Unity game**. Open it with Unity Hub, allow Unity to initialize the project, create and validate the scenes documented in `Assets/MAFIA_ZONE/Scenes/README.md`, and configure Android Build Profiles before producing an APK.
+The `flutter-migration` branch contains the first Flutter application shell and a basic widget smoke test. It is a foundation, not a finished or production-ready game.
 
-Existing backend and admin files are intentionally retained until their compatibility and security are reviewed. The old native Android APK workflow has been removed because it did not build a Unity application.
+The previous Unity/C# implementation and existing backend/admin assets are intentionally retained on this branch while their features and service contracts are reviewed and ported. Do not remove those assets until the corresponding Flutter features have been implemented and verified.
 
-A pre-migration backup is available in the Git branch `backup/before-unity-kotlin-removal`.
+## Planned implementation order
+
+1. Flutter foundation and design system.
+2. Phone registration and secure OTP verification using a trusted server provider.
+3. Player profile and persistent account state.
+4. Real room listing, room creation, membership and server-authoritative game flow.
+5. Text/voice communication and moderation.
+6. Store, wallet, ranking, notifications and admin integration.
+7. Android release build and end-to-end testing.
+
+## Important
+
+A visible screen is not proof of a working backend. Authentication, payments, room state, voting and game roles must be enforced by trusted server-side services. Never place provider secrets or privileged credentials in the mobile app.
