@@ -101,36 +101,91 @@ class _HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      textDirection: Directionality.of(context),
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Container(
-          width: 48,
-          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
           decoration: BoxDecoration(
-            color: AppTheme.surfaceAlt,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppTheme.accent.withValues(alpha: .45)),
+            color: const Color(0xE817171B),
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(
+              color: AppTheme.accent.withValues(alpha: .72),
+              width: 1.1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.accent.withValues(alpha: .12),
+                blurRadius: 12,
+                spreadRadius: 1,
+              ),
+            ],
           ),
-          child: const Icon(Icons.person_rounded, color: AppTheme.accent, size: 27),
-        ),
-        const SizedBox(width: 12),
-        const Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text('خوش آمدی', style: TextStyle(color: AppTheme.muted, fontSize: 12)),
-              SizedBox(height: 3),
-              Text('بازیکن مافیا', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFF29232A),
+                  border: Border.all(
+                    color: AppTheme.accent.withValues(alpha: .85),
+                    width: 1.4,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.person_rounded,
+                  color: AppTheme.accent,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'بازیکن مافیا',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.text,
+                    ),
+                  ),
+                  SizedBox(height: 3),
+                  Text(
+                    'UID: 000000',
+                    style: TextStyle(
+                      fontSize: 9,
+                      letterSpacing: .35,
+                      color: AppTheme.muted,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
         IconButton(
           tooltip: 'اعلان‌ها',
           onPressed: () {},
+          visualDensity: VisualDensity.compact,
           style: IconButton.styleFrom(
             backgroundColor: AppTheme.surface,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(
+                color: AppTheme.accent.withValues(alpha: .28),
+              ),
+            ),
           ),
-          icon: const Icon(Icons.notifications_none_rounded, color: AppTheme.text),
+          icon: const Icon(
+            Icons.notifications_none_rounded,
+            color: AppTheme.text,
+            size: 21,
+          ),
         ),
       ],
     );
