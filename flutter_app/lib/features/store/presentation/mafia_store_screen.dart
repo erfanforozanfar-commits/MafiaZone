@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/mafia_bottom_navigation.dart';
 
 enum StoreRarity { rare, epic, legendary }
 enum StoreCategory { popular, newest, rare, epic, legendary }
@@ -171,6 +172,7 @@ class _MafiaStoreScreenState extends State<MafiaStoreScreen> {
       const SizedBox(height:14),
       const _StoreInfo(),
     ]),
+    bottomNavigationBar: const MafiaBottomNavigation(currentIndex: 1),
   );
 
   Widget _balanceCard(BuildContext context)=>Container(
