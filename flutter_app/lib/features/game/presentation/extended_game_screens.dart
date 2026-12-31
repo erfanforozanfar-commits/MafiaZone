@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../core/widgets/mafia_bottom_navigation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/config/app_config.dart';
@@ -210,6 +211,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
         ]),
       )),
     ]),
+    bottomNavigationBar: const MafiaBottomNavigation(currentIndex: 2),
   );
 }
 
