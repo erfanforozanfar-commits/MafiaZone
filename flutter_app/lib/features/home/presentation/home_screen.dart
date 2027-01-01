@@ -242,60 +242,31 @@ class _MainGameBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
-      decoration: BoxDecoration(
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: Material(
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(25),
-        border: Border.all(color: const Color(0xFF79603B).withValues(alpha: .7)),
-        gradient: const LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [Color(0xFF44352B), Color(0xFF27232A), Color(0xFF191B24)],
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(25),
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(25),
+              border: Border.all(
+                color: AppTheme.accent.withValues(alpha: .82),
+                width: 1.2,
+              ),
+              image: const DecorationImage(
+                image: AssetImage(
+                  'lib/features/home/presentation/IMG_20270101_133245.png',
+                ),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: const SizedBox.expand(),
+          ),
         ),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            left: -8,
-            top: 0,
-            child: Icon(Icons.nights_stay_rounded, size: 116, color: Colors.white.withValues(alpha: .045)),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: AppTheme.accent.withValues(alpha: .13),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: const Text('MAFIA ONLINE', style: TextStyle(color: AppTheme.accent, fontSize: 10, letterSpacing: 1.4, fontWeight: FontWeight.w800)),
-              ),
-              const SizedBox(height: 15),
-              const Text('شهر در سکوت است...', style: TextStyle(fontSize: 23, height: 1.5, fontWeight: FontWeight.w900)),
-              const SizedBox(height: 5),
-              const Text('نقش خودت را پیدا کن و وارد بازی شو', style: TextStyle(color: Color(0xFFC4BDB3), fontSize: 12, height: 1.8)),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: onTap,
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Text('شروع بازی', style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppTheme.accent,
-                    foregroundColor: const Color(0xFF211A12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }
