@@ -21,8 +21,6 @@ class HomeScreen extends StatelessWidget {
                 delegate: SliverChildListDelegate([
                   const _HomeHeader(),
                   const SizedBox(height: 22),
-                  const _WalletStrip(),
-                  const SizedBox(height: 22),
                   _MainGameBanner(onTap: () => context.go('/rooms')),
                   const SizedBox(height: 28),
                   const MafiaSectionHeader(title: 'ورود به دنیای بازی', subtitle: 'مسیر موردنظرت را انتخاب کن'),
@@ -168,57 +166,71 @@ class _HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        IconButton(
-          tooltip: 'اعلان‌ها',
-          onPressed: () {},
-          visualDensity: VisualDensity.compact,
-          style: IconButton.styleFrom(
-            backgroundColor: AppTheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(
-                color: AppTheme.accent.withValues(alpha: .28),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xE817171B),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: AppTheme.accent.withValues(alpha: .62),
+                  width: 1,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.accent.withValues(alpha: .10),
+                    blurRadius: 9,
+                  ),
+                ],
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.monetization_on_rounded, color: Color(0xFFFFC857), size: 17),
+                  SizedBox(width: 5),
+                  Text(
+                    '۰',
+                    style: TextStyle(
+                      color: AppTheme.text,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  SizedBox(width: 3),
+                  Text(
+                    'سکه',
+                    style: TextStyle(color: AppTheme.muted, fontSize: 9),
+                  ),
+                  SizedBox(width: 4),
+                  Icon(Icons.add_rounded, color: AppTheme.accent, size: 14),
+                ],
               ),
             ),
-          ),
-          icon: const Icon(
-            Icons.notifications_none_rounded,
-            color: AppTheme.text,
-            size: 21,
-          ),
+            const SizedBox(width: 7),
+            IconButton(
+              tooltip: 'اعلان‌ها',
+              onPressed: () {},
+              visualDensity: VisualDensity.compact,
+              style: IconButton.styleFrom(
+                backgroundColor: AppTheme.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(
+                    color: AppTheme.accent.withValues(alpha: .28),
+                  ),
+                ),
+              ),
+              icon: const Icon(
+                Icons.notifications_none_rounded,
+                color: AppTheme.text,
+                size: 21,
+              ),
+            ),
+          ],
         ),
       ],
-    );
-  }
-}
-
-class _WalletStrip extends StatelessWidget {
-  const _WalletStrip();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
-      decoration: BoxDecoration(
-        color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(17),
-        border: Border.all(color: const Color(0xFF30333E)),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.monetization_on_rounded, color: AppTheme.accent, size: 23),
-          const SizedBox(width: 9),
-          const Text('موجودی', style: TextStyle(color: AppTheme.muted, fontSize: 12)),
-          const Spacer(),
-          const Text('۰', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-          const SizedBox(width: 4),
-          const Text('سکه', style: TextStyle(color: AppTheme.muted, fontSize: 12)),
-          const SizedBox(width: 10),
-          Container(width: 1, height: 22, color: const Color(0xFF393B45)),
-          const SizedBox(width: 10),
-          const Icon(Icons.add_circle_outline_rounded, color: AppTheme.accent, size: 20),
-        ],
-      ),
     );
   }
 }
