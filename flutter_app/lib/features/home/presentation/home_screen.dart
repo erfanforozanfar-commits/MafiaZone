@@ -16,13 +16,23 @@ class HomeScreen extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+              sliver: SliverToBoxAdapter(
+                child: const _HomeHeader(),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 28),
+                child: _MainGameBanner(
+                  onTap: () => context.go('/rooms'),
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(18, 0, 18, 28),
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
-                  const _HomeHeader(),
-                  const SizedBox(height: 22),
-                  _MainGameBanner(onTap: () => context.go('/rooms')),
-                  const SizedBox(height: 28),
                   const MafiaSectionHeader(title: 'ورود به دنیای بازی', subtitle: 'مسیر موردنظرت را انتخاب کن'),
                   const SizedBox(height: 14),
                   _GameModeTile(
@@ -246,25 +256,13 @@ class _MainGameBanner extends StatelessWidget {
       aspectRatio: 16 / 9,
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(25),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(25),
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(25),
-              border: Border.all(
-                color: AppTheme.accent.withValues(alpha: .82),
-                width: 1.2,
-              ),
-              image: const DecorationImage(
-                image: AssetImage(
-                  'lib/features/home/presentation/IMG_20270101_133245.png',
-                ),
-                fit: BoxFit.cover,
-              ),
+          child: Ink.image(
+            image: const AssetImage(
+              'lib/features/home/presentation/IMG_20270101_133245.png',
             ),
-            child: const SizedBox.expand(),
+            fit: BoxFit.cover,
           ),
         ),
       ),
